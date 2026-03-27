@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-card">
+    <ion-list lines="none">
+      <ion-item>
+        <ion-input label="Nome" labelPlacement="stacked" [(ngModel)]="nome"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Tipo" labelPlacement="stacked" placeholder="F para fornecedor ou C para cliente" [(ngModel)]="tipo"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Endereço" labelPlacement="stacked" [(ngModel)]="endereco"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="cadastrar()">Cadastrar</ion-button>
+    <ion-button expand="block" color="medium" (click)="voltar()">Voltar</ion-button>
+  </div>
+
+  <ion-list class="ion-margin-top">
+    <ion-item *ngFor="let item of listaCadastros; let i = index">
+      <ion-label>
+        <h2>{{ item.nome }} - {{ item.tipo }}</h2>
+        <p>{{ item.endereco }}</p>
+      </ion-label>
+      <ion-button color="danger" slot="end" (click)="excluir(i)">Excluir</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

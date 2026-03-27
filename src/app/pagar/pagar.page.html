@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Contas a Pagar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-card">
+    <ion-list lines="none">
+      <ion-item>
+        <ion-input label="Fornecedor" labelPlacement="stacked" [(ngModel)]="fornecedor"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input type="date" label="Vencimento" labelPlacement="stacked" [(ngModel)]="vencimento"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input type="date" label="Pagamento" labelPlacement="stacked" [(ngModel)]="pagamento"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input type="number" label="Valor" labelPlacement="stacked" [(ngModel)]="valor"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="adicionar()">Adicionar</ion-button>
+    <ion-button expand="block" color="medium" (click)="voltar()">Voltar</ion-button>
+  </div>
+
+  <ion-list class="ion-margin-top">
+    <ion-item *ngFor="let item of lista; let i = index">
+      <ion-label>
+        <h2>{{ item.fornecedor }}</h2>
+        <p>Vencimento: {{ item.vencimento }} | Pagamento: {{ item.pagamento }}</p>
+        <p>Valor: R$ {{ item.valor }}</p>
+      </ion-label>
+      <ion-button color="danger" slot="end" (click)="excluir(i)">Excluir</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

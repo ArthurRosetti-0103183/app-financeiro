@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-card">
+    <ion-list lines="none">
+      <ion-item>
+        <ion-input label="Nome" labelPlacement="stacked" placeholder="Digite seu nome" [(ngModel)]="nome"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input type="password" label="Senha" labelPlacement="stacked" placeholder="Digite sua senha" [(ngModel)]="senha"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="avancar()">
+      Avançar
+    </ion-button>
+  </div>
+</ion-content>
